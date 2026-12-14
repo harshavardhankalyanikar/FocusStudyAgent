@@ -1,0 +1,445 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\\node-v24.20.0-win-x64\\node.exe",
+      "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\playwright.config.js",
+    "rootDir": "C:/Users/ADMIN/Desktop/ComeUp/FocusStudyAgent/e2e_playwright/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ADMIN/Desktop/ComeUp/FocusStudyAgent/e2e_playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/ADMIN/Desktop/ComeUp/FocusStudyAgent/e2e_playwright/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests",
+        "snapshotDir": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000",
+          "channel": "chrome",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "focus_e2e.spec.js",
+      "file": "focus_e2e.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FocusStudyAgent Full-Stack Playwright E2E Suite",
+          "file": "focus_e2e.spec.js",
+          "line": 11,
+          "column": 15,
+          "specs": [
+            {
+              "title": "1. Standalone login page & Owner registration/login flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2452,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T08:08:32.784Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8aac64f36085c4d4b1c2-2437a16944e14b239e89",
+              "file": "focus_e2e.spec.js",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "2. Dashboard KPIs, connection heartbeat & Chart.js canvas verification",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1966,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T08:08:35.663Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8aac64f36085c4d4b1c2-4a02783bbe9d6ba16500",
+              "file": "focus_e2e.spec.js",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "3. Create Educational Resource & Study Schedule via UI modals",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4496,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T08:08:37.644Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8aac64f36085c4d4b1c2-e6c062cf623db523162c",
+              "file": "focus_e2e.spec.js",
+              "line": 52,
+              "column": 3
+            },
+            {
+              "title": "4. AI Agent live evaluation & companion pairing code generation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3296,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T08:08:42.158Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8aac64f36085c4d4b1c2-d800fa5247b02bf6f367",
+              "file": "focus_e2e.spec.js",
+              "line": 89,
+              "column": 3
+            },
+            {
+              "title": "5. Reports Tab, Chart.js graphs & Looker BI / LookML integration",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2554,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T08:08:45.474Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8aac64f36085c4d4b1c2-e64b18e6fde8b662870d",
+              "file": "focus_e2e.spec.js",
+              "line": 115,
+              "column": 3
+            },
+            {
+              "title": "6. Applications Instagram toggle, Agent Stop/Start & Device Revoke UI flows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4836,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T08:08:48.045Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\ADMIN\\Desktop\\ComeUp\\FocusStudyAgent\\e2e_playwright\\tests\\focus_e2e.spec.js",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8aac64f36085c4d4b1c2-c452946ef3877c71f1ef",
+              "file": "focus_e2e.spec.js",
+              "line": 156,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T08:08:28.907Z",
+    "duration": 24789.469,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

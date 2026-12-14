@@ -1,0 +1,13 @@
+{
+  "name": "focus-study-agent-e2e",
+  "version": "1.0.0",
+  "description": "Playwright End-to-End Browser Test Suite for FocusStudyAgent",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

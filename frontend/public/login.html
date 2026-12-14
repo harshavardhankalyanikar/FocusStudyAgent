@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - FocusStudyAgent</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, rgba(59, 130, 246, 0.15), transparent 70%), var(--bg-dark);
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 440px;
+      padding: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div class="brand-icon" style="margin: 0 auto 0.75rem auto; width: 48px; height: 48px; font-size: 1.5rem;">F</div>
+      <h1 style="font-size: 1.5rem; font-weight: 800;">FocusStudyAgent</h1>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.25rem;">Owner & Management Portal</p>
+    </div>
+
+    <div class="card" id="login-box">
+      <div class="card-header">
+        <h2 class="card-title">Sign In</h2>
+      </div>
+      <form id="standalone-login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="login-username">Username</label>
+          <input type="text" id="login-username" class="form-control" required autofocus autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" id="login-btn">
+          Sign In
+        </button>
+      </form>
+      <div style="margin-top: 1.25rem; text-align: center; font-size: 0.85rem;">
+        <a href="javascript:void(0)" onclick="toggleAuth(true)">First time? Setup Owner Account</a>
+      </div>
+    </div>
+
+    <div class="card" id="register-box" style="display: none;">
+      <div class="card-header">
+        <h2 class="card-title">Setup Owner Account</h2>
+      </div>
+      <form id="standalone-register-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label" for="reg-username">Username</label>
+          <input type="text" id="reg-username" class="form-control" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" class="form-control" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (min 8 chars)</label>
+          <input type="password" id="reg-password" class="form-control" required minlength="8" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-success" style="width: 100%; margin-top: 0.5rem;" id="reg-btn">
+          Complete Initial Setup
+        </button>
+      </form>
+      <div style="margin-top: 1.25rem; text-align: center; font-size: 0.85rem;">
+        <a href="javascript:void(0)" onclick="toggleAuth(false)">Already have an account? Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    function toggleAuth(showRegister) {
+      document.getElementById('login-box').style.display = showRegister ? 'none' : 'block';
+      document.getElementById('register-box').style.display = showRegister ? 'block' : 'none';
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast toast-' + type;
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-username').value;
+      const p = document.getElementById('login-password').value;
+      try {
+        await window.authManager.login(u, p);
+        showToast('Login successful! Redirecting...', 'success');
+        setTimeout(() => window.location.href = '/', 600);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const u = document.getElementById('reg-username').value;
+      const em = document.getElementById('reg-email').value;
+      const p = document.getElementById('reg-password').value;
+      try {
+        await window.authManager.register(u, em, p);
+        showToast('Registration successful! Please sign in.', 'success');
+        toggleAuth(false);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>

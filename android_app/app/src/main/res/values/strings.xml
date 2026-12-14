@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Focus Companion</string>
+    <string name="accessibility_service_label">Focus Study Policy Enforcer</string>
+    <string name="accessibility_service_desc">Identifies foreground applications and displays focus redirection interface when daily limits or active study blocks are triggered.</string>
+    <string name="permission_usage_title">Usage Access</string>
+    <string name="permission_usage_desc">Allows tracking application usage times and limits.</string>
+    <string name="permission_accessibility_title">Accessibility Service</string>
+    <string name="permission_accessibility_desc">Enables immediate interruption of distracting applications.</string>
+    <string name="permission_overlay_title">Display Over Other Apps</string>
+    <string name="permission_overlay_desc">Allows displaying the study redirection screen when an app is blocked.</string>
+    <string name="permission_battery_title">Battery Optimization</string>
+    <string name="permission_battery_desc">Prevents Android OS from killing the focus monitor in background.</string>
+    <string name="grant_button">Grant</string>
+    <string name="granted">Active</string>
+    <string name="pair_device_title">Pair with Web Dashboard</string>
+    <string name="pair_device_desc">Enter the 6-digit code displayed on your FocusStudyAgent web dashboard.</string>
+    <string name="pair_button">Authorize &amp; Pair</string>
+    <string name="interruption_title">Focus Time!</string>
+    <string name="interruption_subtitle">This application is restricted during your focus hours.</string>
+    <string name="launch_study_btn">Start Learning Now ↗</string>
+    <string name="dismiss_btn">Back to Home Screen</string>
+</resources>

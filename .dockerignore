@@ -1,0 +1,26 @@
+# Python & Virtual Environments
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+
+# Node.js
+**/node_modules/
+npm-debug.log*
+
+# Local Secrets & SQLite Databases
+.env
+*.env
+!**/.env.example
+**/*.db
+**/*.sqlite3
+
+# E2E Test Artifacts & Android Build Outputs
+e2e_playwright/
+android_app/
+docs/
+scripts/live_telemetry_dump.json
+scripts/api_audit_results.json
+.git/
+.vscode/
+.antigravity/

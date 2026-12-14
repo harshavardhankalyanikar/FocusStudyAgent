@@ -1,0 +1,5 @@
+# Automatic HTTPS Reverse Proxy (Caddy) for FocusStudyAgent Production VPS
+# Replace focus.yourdomain.com with your real domain pointing to your server IP.
+focus.yourdomain.com {
+    reverse_proxy 127.0.0.1:3000
+}

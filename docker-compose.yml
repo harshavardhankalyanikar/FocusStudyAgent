@@ -1,0 +1,62 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: python_backend/Dockerfile
+    container_name: focus_study_backend
+    restart: unless-stopped
+    environment:
+      PYTHON_ENV: ${PYTHON_ENV:-production}
+      FASTAPI_HOST: 0.0.0.0
+      FASTAPI_PORT: 8000
+      SECRET_KEY: ${SECRET_KEY:?Set a strong SECRET_KEY in .env}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      PAIRING_CODE_EXPIRE_MINUTES: ${PAIRING_CODE_EXPIRE_MINUTES:-5}
+      DATABASE_URL: sqlite:////app/data/focus_study_agent.db
+      AI_AGENT_AUTONOMY_LEVEL: ${AI_AGENT_AUTONOMY_LEVEL:-supervised}
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-UTC}
+      DEBUG: "False"
+    volumes:
+      - focus_data:/app/data
+    networks:
+      - focus_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  gateway:
+    build:
+      context: .
+      dockerfile: node_server/Dockerfile
+    container_name: focus_study_gateway
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      HOST: 0.0.0.0
+      FASTAPI_BACKEND_URL: http://backend:8000
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX_REQUESTS: ${RATE_LIMIT_MAX_REQUESTS:-300}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      FORCE_HTTPS: ${FORCE_HTTPS:-false}
+    networks:
+      - focus_net
+
+volumes:
+  focus_data:
+    driver: local
+
+networks:
+  focus_net:
+    driver: bridge
