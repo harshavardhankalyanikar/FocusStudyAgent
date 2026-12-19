@@ -35,6 +35,24 @@ class UsageMonitoringService:
 
         interventions = []
 
+        reported_packages_by_date = {}
+        for event in events:
+            event_ts = event.timestamp.astimezone() if event.timestamp.tzinfo else event.timestamp
+            reported_packages_by_date.setdefault(event_ts.date(), set()).add(event.package_name)
+
+        # The Android report is a snapshot of the current day's UsageStats.
+        # Remove packages that are no longer present so stale/zero-usage records
+        # do not remain in today's dashboard.
+        for report_date, packages in reported_packages_by_date.items():
+            stale_records = db.query(UsageRecord).filter(
+                UsageRecord.device_id == device_id,
+                UsageRecord.usage_date == report_date
+            ).all()
+            for record in stale_records:
+                if record.package_name not in packages:
+                    db.delete(record)
+        db.commit()
+
         for event in events:
             pkg = event.package_name
             event_ts = event.timestamp.astimezone() if event.timestamp.tzinfo else event.timestamp
@@ -87,8 +105,10 @@ class UsageMonitoringService:
                 )
                 db.add(usage_record)
             else:
-                usage_record.duration_seconds += event.duration_seconds
-                usage_record.session_count += event.session_count
+                # Android UsageStats reports are cumulative totals for the day.
+                # Replace the snapshot instead of accumulating every sync.
+                usage_record.duration_seconds = event.duration_seconds
+                usage_record.session_count = event.session_count
                 usage_record.last_event_timestamp = event.timestamp
 
             db.commit()
