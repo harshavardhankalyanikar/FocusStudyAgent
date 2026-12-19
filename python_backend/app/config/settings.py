@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     
     # Agent & Scheduling
     AI_AGENT_AUTONOMY_LEVEL: str = "supervised"
-    DEFAULT_TIMEZONE: str = "UTC"
+    DEFAULT_TIMEZONE: str = "Asia/Kolkata"
     DEBUG: bool = False
 
     model_config = SettingsConfigDict(

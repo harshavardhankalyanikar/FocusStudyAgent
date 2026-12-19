@@ -45,6 +45,11 @@ class MainActivity : AppCompatActivity() {
 
         initViews()
         bindListeners()
+
+        if (KeystoreManager.isPaired(this)) {
+            UsageSyncWorker.schedulePeriodicSync(this)
+            UsageSyncWorker.runImmediateSync(this)
+        }
     }
 
     override fun onResume() {

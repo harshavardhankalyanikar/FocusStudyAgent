@@ -9,6 +9,7 @@ class UsageReportItem(BaseModel):
     duration_seconds: int = Field(..., ge=0)
     session_count: int = Field(1, ge=1)
     timestamp: datetime
+    usage_date: Optional[date] = None
 
 
 class UsageIngestRequest(BaseModel):
@@ -44,6 +45,7 @@ class UsageIngestRequest(BaseModel):
                     "duration_seconds": max(0, int(secs)),
                     "session_count": max(1, int(sessions or 1)),
                     "timestamp": entry.get("timestamp") or default_ts,
+                    "usage_date": entry.get("usage_date") or data.get("usage_date"),
                 }
             )
         return {"events": normalized}

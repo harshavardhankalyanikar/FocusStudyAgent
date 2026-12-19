@@ -1,4 +1,5 @@
-from datetime import date, datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from typing import Dict, Any, Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import func, desc
@@ -12,12 +13,14 @@ from app.models import (
     AppClassification
 )
 from app.monitoring.usage_service import UsageMonitoringService
+from app.config.settings import settings
 
 class DashboardService:
     @staticmethod
     def get_dashboard_summary(db: Session, user_id: str) -> Dict[str, Any]:
-        today = date.today()
-        now_dt = datetime.now(timezone.utc)
+        local_tz = ZoneInfo(settings.DEFAULT_TIMEZONE)
+        today = datetime.now(local_tz).date()
+        now_dt = datetime.now(local_tz)
         current_time_str = now_dt.strftime("%H:%M")
         day_abbr = now_dt.strftime("%a")
 

@@ -1,5 +1,6 @@
 from datetime import date, datetime, timezone
 from typing import List, Dict, Any, Optional
+from zoneinfo import ZoneInfo
 from sqlalchemy.orm import Session
 from sqlalchemy import func, desc
 
@@ -12,6 +13,22 @@ from app.models import (
 )
 from app.schemas.usage import UsageReportItem, DailyUsageSummary, AppUsageSummary
 from app.agent.agent_brain import AgentBrain
+from app.config.settings import settings
+
+
+def _event_usage_date(event: UsageReportItem) -> date:
+    if event.usage_date:
+        return event.usage_date
+
+    local_tz = ZoneInfo(settings.DEFAULT_TIMEZONE)
+    timestamp = event.timestamp
+    if timestamp.tzinfo is None:
+        timestamp = timestamp.replace(tzinfo=timezone.utc)
+    return timestamp.astimezone(local_tz).date()
+
+
+def _application_today() -> date:
+    return datetime.now(ZoneInfo(settings.DEFAULT_TIMEZONE)).date()
 
 class UsageMonitoringService:
     @staticmethod
@@ -37,8 +54,7 @@ class UsageMonitoringService:
 
         reported_packages_by_date = {}
         for event in events:
-            event_ts = event.timestamp.astimezone() if event.timestamp.tzinfo else event.timestamp
-            reported_packages_by_date.setdefault(event_ts.date(), set()).add(event.package_name)
+            reported_packages_by_date.setdefault(_event_usage_date(event), set()).add(event.package_name)
 
         # The Android report is a snapshot of the current day's UsageStats.
         # Remove packages that are no longer present so stale/zero-usage records
@@ -55,8 +71,7 @@ class UsageMonitoringService:
 
         for event in events:
             pkg = event.package_name
-            event_ts = event.timestamp.astimezone() if event.timestamp.tzinfo else event.timestamp
-            event_date = event_ts.date()
+            event_date = _event_usage_date(event)
 
             # 1. Ensure package exists in catalog
             catalog_entry = db.query(ApplicationCatalog).filter(
@@ -136,7 +151,7 @@ class UsageMonitoringService:
         target_date: Optional[date] = None
     ) -> Dict[str, Any]:
         """Calculates aggregated daily mobile usage across all paired devices for a user."""
-        t_date = target_date or date.today()
+        t_date = target_date or _application_today()
 
         # Get all devices owned by user
         devices = db.query(Device).filter(Device.user_id == user_id).all()

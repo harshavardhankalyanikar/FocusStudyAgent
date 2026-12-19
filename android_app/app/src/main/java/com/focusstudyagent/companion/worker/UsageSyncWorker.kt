@@ -90,6 +90,7 @@ class UsageSyncWorker(
             }
 
             val nowIso = java.time.Instant.now().toString()
+            val localUsageDate = java.time.LocalDate.now().toString()
             val events = summaries.map { summary ->
                 JSONObject().apply {
                     put("package_name", summary.packageName)
@@ -97,6 +98,7 @@ class UsageSyncWorker(
                     put("duration_seconds", (summary.totalForegroundTimeMs / 1000).toInt().coerceAtLeast(0))
                     put("session_count", summary.launchCount.coerceAtLeast(1))
                     put("timestamp", nowIso)
+                    put("usage_date", localUsageDate)
                 }
             }
 
