@@ -2,6 +2,7 @@ package com.focusstudyagent.companion.service
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.app.KeyguardManager
 import android.content.Intent
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
@@ -68,6 +69,11 @@ class FocusAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            return
+        }
+
+        val keyguardManager = getSystemService(KEYGUARD_SERVICE) as KeyguardManager
+        if (keyguardManager.isKeyguardLocked) {
             return
         }
 
@@ -159,6 +165,11 @@ class FocusAccessibilityService : AccessibilityService() {
         resourceType: String,
         resourceProvider: String
     ) {
+        val keyguardManager = getSystemService(KEYGUARD_SERVICE) as KeyguardManager
+        if (keyguardManager.isKeyguardLocked) {
+            return
+        }
+
         Log.w(TAG, "INTERRUPTING distracted package: $packageName ($reason)")
 
         // Step 1: Minimize distracted app immediately via accessibility global action
