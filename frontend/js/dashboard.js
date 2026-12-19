@@ -21,7 +21,7 @@ class DashboardManager {
   }
 
   async loadDashboardData() {
-    const container = document.getElementById('dashboard-view');
+    const container = document.getElementById('dashboard-content');
     if (!container) return;
 
     try {
